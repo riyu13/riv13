@@ -1,23 +1,29 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Homepage from './components/Homepage';
-import Resume from './components/Resume';
-import Portofolio from './components/Portofolio';
-import HomepageN from './components/HomepageN';
-import ResumeN from './components/ResumeN';
-
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
+import Page from "./components/Page";
 
 function App() {
+  const [dark, setDark] = useState(true);
+  const page = (lang, section) => (
+    <Page key={lang} lang={lang} section={section} dark={dark} onTheme={() => setDark((d) => !d)} />
+  );
+
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<Homepage/>}/>
-        <Route path='/n' element={<HomepageN/>}/>
-        <Route path='/resume' element={<Resume/>}/>
-        <Route path='/resumen' element={<ResumeN/>}/>
-        <Route path='/portofolio' element={<Portofolio/>}/>
-      </Routes>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={page("id")} />
+          <Route path="/n" element={page("ja")} />
+          {/* Alamat lama tetap berfungsi */}
+          <Route path="/resume" element={page("id", "tentang")} />
+          <Route path="/resumen" element={page("ja", "tentang")} />
+          <Route path="/portofolio" element={page("id", "proyek")} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 
-export default App
+export default App;
